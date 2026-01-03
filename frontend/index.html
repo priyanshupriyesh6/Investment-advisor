@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Investment Plan — Frontend</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Investment Plan Builder</h1>
+
+    <form id="planForm">
+      <label>Investment Horizon (years)
+        <input type="number" id="years" name="years" min="1" value="3" required>
+      </label>
+
+      <label>Risk Profile
+        <select id="risk_profile" name="risk_profile">
+          <option>CONSERVATIVE</option>
+          <option selected>MODERATE</option>
+          <option>AGGRESSIVE</option>
+        </select>
+      </label>
+
+      <fieldset class="method">
+        <legend>Investment Method</legend>
+        <label><input type="radio" name="method" value="LUMPSUM" checked> Lump Sum</label>
+        <label><input type="radio" name="method" value="FIXEDSIP"> Fixed SIP</label>
+        <label><input type="radio" name="method" value="STEPUPSIP"> Step-up SIP</label>
+      </fieldset>
+
+      <div id="lumpsumFields" class="method-fields">
+        <label>Amount (₹)
+          <input type="number" id="amount" step="0.01" min="0" value="100000">
+        </label>
+      </div>
+
+      <div id="sipFields" class="method-fields hidden">
+        <label>Monthly Investment (₹)
+          <input type="number" id="monthly_investment" step="0.01" min="0" value="1000">
+        </label>
+        <label id="incrementLabel" class="hidden">Annual Increment (%)
+          <input type="number" id="annual_increment_percent" step="0.01" min="0" value="10">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Generate Plan</button>
+      </div>
+    </form>
+
+    <section id="output">
+      <div id="status" class="muted">Fill the form and click "Generate Plan"</div>
+      <div id="result" class="hidden"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

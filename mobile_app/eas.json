@@ -1,0 +1,11 @@
+{
+  "build": {
+    "production": {
+      "workflow": "managed"
+    },
+    "preview": {
+      "distribution": "internal",
+      "workflow": "managed"
+    }
+  }
+}
